@@ -26,6 +26,12 @@ if (isset($_GET['page'])) {
     if ($page == 'list') {
         $controller->listPoint();
     }
+    if ($page == 'edit') {
+        $controller->editPoint();
+    }
+    if ($page == 'update') {
+        $controller->updatePoint();
+    }
 } else {
     $controller->listPoint(); 
 }

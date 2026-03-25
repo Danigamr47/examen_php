@@ -11,7 +11,8 @@ class PointModel{
         $sql = "INSERT INTO points(longitude,latitude,surface,zone_id) values($longitude,$latitude,$surface,$zone_id)" ;
         pg_query($connexion, $sql);
     }
-    function updatePoint($longitude,$latitude,$surface,$id,$zone_id){
+
+ function updatePoint($longitude,$latitude,$surface,$id,$zone_id){
         global $connexion ;
         $sql = "UPDATE points SET longitude = $longitude, latitude = $latitude,
         surface = $surface, zone_id = $zone_id where id = $id";
@@ -23,7 +24,7 @@ class PointModel{
         global $connexion ;
         $sql = "SELECT * FROM points  where id = $id" ;
         $result = pg_query($connexion, $sql);
-        return  pg_fetch_row($result);
+        return  pg_fetch_assoc($result); 
     }
 
     
@@ -35,7 +36,6 @@ class PointModel{
     }
 
     function getAllPoint(){
-        //$sql = "SELECT * FROM points " ;
         $sql = "SELECT points.*, zones.nom_zone AS zone_nom 
                 FROM points 
                 INNER JOIN zones ON points.zone_id = zones.id" ;
